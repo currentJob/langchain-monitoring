@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environment / secrets
+.env
+
+# Generated outputs
+*.db
+*.pdf
+logs/
+event_history/
+
+# Editor
+.vscode/
+.idea/
+
+.claude

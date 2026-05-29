@@ -1,0 +1,20 @@
+[
+  {
+    "id": "PRESS-01",
+    "name": "프레스 1호기",
+    "type": "PRESS",
+    "location": "A동 1라인"
+  },
+  {
+    "id": "PUMP-01",
+    "name": "냉각 펌프",
+    "type": "PUMP",
+    "location": "냉각실"
+  },
+  {
+    "id": "MOTOR-01",
+    "name": "구동 모터",
+    "type": "MOTOR",
+    "location": "B동 2라인"
+  }
+]
