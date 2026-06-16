@@ -8,6 +8,11 @@ load_dotenv()  # .env 파일이 있으면 로드 (없어도 무시)
 LLM_MODEL        = os.getenv("LLM_MODEL",        "Qwen/Qwen3-14B-FP8")
 LLM_BASE_URL     = os.getenv("LLM_BASE_URL",     "http://192.168.80.27:5001/v1")
 LLM_API_KEY      = os.getenv("LLM_API_KEY",      "EMPTY")
+LLM_MAX_TOKENS   = int(os.getenv("LLM_MAX_TOKENS", "8192"))
+LLM_CODE_CONTEXT_CHARS = int(os.getenv("LLM_CODE_CONTEXT_CHARS", "24000"))
+LLM_EDIT_CONTEXT_CHARS = int(os.getenv("LLM_EDIT_CONTEXT_CHARS", "6000"))
+LLM_EDIT_MAX_TOKENS = int(os.getenv("LLM_EDIT_MAX_TOKENS", "8192"))
+CODE_CHAT_MAX_CONTINUATIONS = int(os.getenv("CODE_CHAT_MAX_CONTINUATIONS", "5"))
 LLM_MAX_RETRIES  = int(os.getenv("LLM_MAX_RETRIES", "3"))
 LLM_RETRY_DELAY  = int(os.getenv("LLM_RETRY_DELAY", "2"))
 
@@ -20,12 +25,12 @@ ANALYSIS_COOLDOWN = 120   # 분석 후 재발동 억제 시간(초)
 BUFFER_SECONDS    = 60    # 추세 버퍼 (샘플 수)
 
 # ── 센서 임계값 ───────────────────────────────────────────────────────
-TEMP_WARNING     = 70
+TEMP_WARNING     = 80
 TEMP_CRITICAL    = 90
-VIB_WARNING      = 6
-VIB_CRITICAL     = 8
-CURRENT_WARNING  = 40
-CURRENT_CRITICAL = 50
+VIB_WARNING      = 10
+VIB_CRITICAL     = 12
+CURRENT_WARNING  = 50
+CURRENT_CRITICAL = 60
 
 # ── 유사도 정규화 기준 (센서 최대 범위) ──────────────────────────────
 TEMP_MAX    = 110.0

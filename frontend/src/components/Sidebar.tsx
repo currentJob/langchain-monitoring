@@ -15,11 +15,12 @@ export default function Sidebar({
   onNavigate: (p: Page) => void
 }) {
   const isDashboard = page.type === 'dashboard'
+  const isChat      = page.type === 'chat'
 
   return (
     <aside className="w-52 flex-shrink-0 bg-[#0d1117] border-r border-[#1f2937] flex flex-col py-3 overflow-y-auto">
       {/* Dashboard */}
-      <div className="px-2">
+      <div className="px-2 space-y-0.5">
         <button
           onClick={() => onNavigate({ type: 'dashboard' })}
           className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
@@ -30,6 +31,17 @@ export default function Sidebar({
         >
           <span className="text-base leading-none">⊞</span>
           <span>대시보드</span>
+        </button>
+        <button
+          onClick={() => onNavigate({ type: 'chat' })}
+          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
+            isChat
+              ? 'bg-blue-600/20 text-blue-300 font-medium'
+              : 'text-slate-400 hover:text-slate-200 hover:bg-[#1f2937]'
+          }`}
+        >
+          <span className="text-base leading-none">🔍</span>
+          <span>코드 어시스턴트</span>
         </button>
       </div>
 

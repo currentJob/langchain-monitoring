@@ -67,3 +67,4 @@ export interface InterruptValue {
 export type Page =
   | { type: 'dashboard' }
   | { type: 'detail'; equipmentId: string }
+  | { type: 'chat' }

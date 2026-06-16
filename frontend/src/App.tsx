@@ -6,6 +6,7 @@ import type {
 import Header from './components/Header'
 import InterruptModal from './components/InterruptModal'
 import Sidebar from './components/Sidebar'
+import Chat from './pages/Chat'
 import Dashboard from './pages/Dashboard'
 import EquipmentDetail from './pages/EquipmentDetail'
 
@@ -46,6 +47,8 @@ function makeEntry(
       return { ...base, message: `분석 오류: ${msg.error as string}` }
     case 'interrupt_timeout':
       return { ...base, message: '승인 시간 초과 — 비상 정지 자동 거부' }
+    case 'maintenance_required':
+      return { ...base, message: '정기 점검 필요', status: 'WARNING' }
     default:
       return null
   }
@@ -165,51 +168,29 @@ export default function App() {
   const overallStatus   = overall(states)
   const analysisCount   = Object.values(states).filter(s => s.sensor?.analysis_running).length
   const interruptEntry  = Object.entries(states).find(([, s]) => s.interrupt !== null)
-  const detailInfo      = page.type === 'detail'
-    ? equipmentList.find(e => e.id === page.equipmentId)
-    : undefined
 
   return (
-    <div className="h-screen flex flex-col bg-[#0b0f1a] text-slate-100 overflow-hidden">
-      <Header
-        overallStatus={overallStatus}
-        analysisCount={analysisCount}
-        connected={connected}
-        equipmentCount={equipmentList.length}
-      />
-
-      <div className="flex flex-1 overflow-hidden">
+    <div className="app">
+      <Header overallStatus={overallStatus} analysisCount={analysisCount} connected={connected} />
+      <div className="main">
         <Sidebar
           equipmentList={equipmentList}
           states={states}
           page={page}
           onNavigate={setPage}
         />
-
-        <main className="flex-1 overflow-y-auto p-4">
-          {page.type === 'dashboard' ? (
-            <Dashboard
-              equipmentList={equipmentList}
-              states={states}
-              globalEvents={globalEvents}
-              onSelect={(id) => setPage({ type: 'detail', equipmentId: id })}
-            />
-          ) : (
-            detailInfo ? (
-              <EquipmentDetail
-                info={detailInfo}
-                state={states[page.equipmentId] ?? EMPTY}
-                onBack={() => setPage({ type: 'dashboard' })}
-              />
-            ) : (
-              <div className="flex items-center justify-center h-full text-slate-500">
-                설비를 찾을 수 없습니다
-              </div>
-            )
-          )}
-        </main>
+        <div className="content">
+          {page.type === 'dashboard' && <Dashboard equipmentList={equipmentList} states={states} globalEvents={globalEvents} onSelect={(id) => setPage({ type: 'detail', equipmentId: id })} />}
+          {page.type === 'detail' && (() => {
+            const info  = equipmentList.find(e => e.id === page.equipmentId)
+            const state = states[page.equipmentId] ?? EMPTY
+            return info
+              ? <EquipmentDetail info={info} state={state} onBack={() => setPage({ type: 'dashboard' })} />
+              : null
+          })()}
+          {page.type === 'chat' && <Chat />}
+        </div>
       </div>
-
       {interruptEntry && (
         <InterruptModal
           value={interruptEntry[1].interrupt!}

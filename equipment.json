@@ -6,6 +6,12 @@
     "location": "A동 1라인"
   },
   {
+    "id": "PRESS-02",
+    "name": "프레스 2호기",
+    "type": "PRESS",
+    "location": "A동 2라인"
+  },
+  {
     "id": "PUMP-01",
     "name": "냉각 펌프",
     "type": "PUMP",
@@ -16,5 +22,17 @@
     "name": "구동 모터",
     "type": "MOTOR",
     "location": "B동 2라인"
+  },
+  {
+    "id": "MOTOR-02",
+    "name": "구동 모터",
+    "type": "MOTOR",
+    "location": "B동 3라인"
+  },
+  {
+    "id": "MOTOR-03",
+    "name": "구동 모터",
+    "type": "MOTOR",
+    "location": "C동 1라인"
   }
 ]
